@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#120e18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Grimoire Notes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">🩸 <span>Grimoire Notes</span></div>
+      <div class="legend" aria-label="Chú thích màu">
+        <span><i class="dot mk-green"></i>Chắc</span>
+        <span><i class="dot mk-white"></i>Đoán</span>
+        <span><i class="dot mk-yellow"></i>Tự nhận</span>
+        <span><i class="dot mk-red"></i>Nghi</span>
+      </div>
+      <button class="icon-btn" id="undo" data-act="undo" title="Hoàn tác (Ctrl+Z)" disabled>↶<span>Hoàn tác</span></button>
+      <button class="icon-btn" data-act="openMenu" title="Cài đặt">⚙️<span>Cài đặt</span></button>
+    </header>
+
+    <main class="board" id="board">
+      <div class="board__ring" aria-hidden="true"></div>
+      <div class="empty" id="empty">
+        <div class="empty__icon">🕯️</div>
+        <p>Bàn đang trống.</p>
+        <button class="btn primary" data-act="openPlayers">👥 Tạo bàn người chơi</button>
+      </div>
+      <div class="layer" id="layer"></div>
+    </main>
+
+    <nav class="bar">
+      <button data-act="openPlayers"><b>👥</b><span>Người chơi</span></button>
+      <button data-act="openPicker"><b>🎭</b><span>Nhân vật</span></button>
+      <button data-act="openReminders"><b>🔖</b><span>Nhắc nhở</span></button>
+      <button data-act="addBlank"><b>⚪</b><span>+ Trống</span></button>
+      <button data-act="openNight"><b>🌙</b><span>Thứ tự đêm</span></button>
+      <button data-act="openNotes"><b>📝</b><span>Ghi chú</span></button>
+      <button data-act="openClear"><b>🧹</b><span>Xoá</span></button>
+    </nav>
+  </div>
+
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <header class="sheet__head">
+      <button class="icon-btn sm" id="sheet-back" data-act="back" title="Quay lại" hidden>‹</button>
+      <h2 id="sheet-title"></h2>
+      <button class="icon-btn sm" data-act="close" title="Đóng (Esc)">✕</button>
+    </header>
+    <div class="sheet__body" id="sheet-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="file-game" accept=".json,application/json" hidden>
+  <input type="file" id="file-script" accept=".json,application/json" hidden>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
