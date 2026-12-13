@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Grimoire Notes</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <div class="app">
@@ -30,7 +30,10 @@
       <div class="empty" id="empty">
         <div class="empty__icon">🕯️</div>
         <p>Bàn đang trống.</p>
-        <button class="btn primary" data-act="openPlayers">👥 Tạo bàn người chơi</button>
+        <div class="row" style="justify-content:center;flex-wrap:wrap">
+          <button class="btn primary" data-act="openPlayers">👥 Tạo bàn người chơi</button>
+          <button class="btn" data-act="openGame">🎲 Chơi với bot</button>
+        </div>
       </div>
       <div class="layer" id="layer"></div>
     </main>
@@ -39,7 +42,7 @@
       <button data-act="openPlayers"><b>👥</b><span>Người chơi</span></button>
       <button data-act="openPicker"><b>🎭</b><span>Nhân vật</span></button>
       <button data-act="openReminders"><b>🔖</b><span>Nhắc nhở</span></button>
-      <button data-act="addBlank"><b>⚪</b><span>+ Trống</span></button>
+      <button data-act="openGame"><b>🎲</b><span>Chơi bot</span></button>
       <button data-act="openNight"><b>🌙</b><span>Thứ tự đêm</span></button>
       <button data-act="openNotes"><b>📝</b><span>Ghi chú</span></button>
       <button data-act="openClear"><b>🧹</b><span>Xoá</span></button>
@@ -56,11 +59,16 @@
     <div class="sheet__body" id="sheet-body"></div>
   </aside>
 
+  <div class="gmodal" id="gmodal" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input type="file" id="file-game" accept=".json,application/json" hidden>
   <input type="file" id="file-script" accept=".json,application/json" hidden>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/bot-config.js?v=3"></script>
+  <script src="js/bot-speech.js?v=3"></script>
+  <script src="js/bot-brain.js?v=3"></script>
+  <script src="js/bot-game.js?v=3"></script>
 </body>
 </html>

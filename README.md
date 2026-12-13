@@ -14,6 +14,14 @@ rồi mở http://localhost:8000. Muốn dùng trên điện thoại thì deploy
 
 ## Tính năng
 
+### 🎲 Chơi với bot (Trouble Brewing)
+- Bạn là 1 người chơi (phe tốt / ác / ngẫu nhiên), bot giữ các ghế còn lại, app làm Storyteller: đêm, thông tin, đề cử, bỏ phiếu, xử tử, Virgin, Slayer, Saint, Scarlet Woman, Mayor, Drunk, Poisoner, Recluse/Spy… đều theo luật.
+- **Popup lựa chọn** đến lượt bạn: claim vai (thật hoặc bluff), công bố / bịa thông tin, nói chuyện riêng (hỏi vai, nói vai, hỏi họ nghi ai, nói bạn nghi ai, chia sẻ thông tin), buộc tội, bênh vực, chất vấn, đồng tình, Slayer, đề cử, bỏ phiếu, hành động đêm. Chọn người bằng nút trong popup hoặc chạm thẳng token trên bàn. Bot cũng có thể kéo bạn ra nói riêng.
+- **Bot có chỉ số tính cách** (mô hình lấy từ dự án Nightfall/werewolf): Suy luận, Hiếu chiến, Lừa dối, Hoạt ngôn, Cả tin, Thận trọng, Theo số đông, Bốc đồng — 8 kiểu mẫu (Thám tử, Nóng nảy, Cái bóng, Kẻ lừa bịp, Cừu non, Đa nghi, Ngoại giao, Khó đoán). Mỗi bot giữ niềm tin log-odds “ai là phe ác”, chọn hành động bằng điểm tiện ích + softmax (nhiệt độ = Bốc đồng).
+- Bàn ghi chú dùng song song: vai bot tự nhận được điền màu vàng, người chết tự đánh dấu, nhật ký có thể chép vào Ghi chú. Ván đang dở được lưu, tải lại trang thì chơi tiếp từ đầu pha (đêm/ngày) gần nhất.
+
+### 📝 Ghi chú ván chơi
+
 - **Bàn chơi**: tạo bàn N người xếp vòng tròn (kèm bảng phân vai chuẩn 5–15 người), thêm token trống, kéo thả token.
 - **Token nhân vật**: Trouble Brewing, Bad Moon Rising, Sects & Violets, Traveller, Fabled. Tìm theo tên hoặc năng lực (gõ không dấu cũng được).
 - **Nhắc nhở**: bộ nhắc nhở chung, nhắc nhở của các nhân vật đang có trên bàn, nhắc nhở tự viết (được lưu lại). Nhắc nhở gắn với một người chơi sẽ đi theo người đó khi kéo hoặc khi xếp vòng tròn.
@@ -35,3 +43,7 @@ Khi sửa CSS/JS, tăng số `?v=` trong `index.html` để trình duyệt (và 
 - `css/styles.css`: giao diện (responsive, bottom sheet trên mobile, panel bên phải trên PC)
 - `js/data.js`: dữ liệu nhân vật, nhắc nhở, bảng phân vai, thứ tự đêm
 - `js/app.js`: logic bàn, token, kéo thả, các panel, lưu trữ
+- `js/bot-config.js`: chỉ số tính cách, kiểu bot, tên bot, vai Trouble Brewing
+- `js/bot-brain.js`: bộ não bot (niềm tin, hành động ban ngày, lựa chọn ban đêm, đề cử, bỏ phiếu, nói riêng)
+- `js/bot-speech.js`: câu thoại tiếng Việt theo giọng
+- `js/bot-game.js`: engine luật + popup lựa chọn + nối với bàn ghi chú

@@ -378,6 +378,7 @@
       if (d.t.kind === 'reminder') d.t.near = nearestMain(d.t)?.id || null;
       save();
     } else if (!cancelled) {
+      if (window.GrimoireApp?.onTokenTap?.(d.t.id)) return; // game đang chờ chọn người
       openEditor(d.t.id);
     }
   }
@@ -1120,6 +1121,22 @@
     if (e.key === 'Escape') { if (inField) ae.blur(); else closeSheet(); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && !inField && selectedId) { e.preventDefault(); delToken(selectedId); }
   });
+
+  // ---------------------------------------------------------------- API cho js/bot-game.js
+  window.GrimoireApp = {
+    esc, uid, toast, render, save, snap, flash, circleSpots, snapOf, getChar,
+    getState: () => state,
+    openSheet, closeSheet, renderSheet,
+    currentSheet: () => sheet,
+    sheetBody,
+    SHEETS, ACT, FORMS,
+    appendNotes(text) {
+      const cur = state.notes.replace(/\s+$/, '');
+      state.notes = `${cur}${cur ? '\n\n' : ''}${text}`;
+      save();
+    },
+    onTokenTap: null,
+  };
 
   // ---------------------------------------------------------------- boot
   // Sửa dữ liệu cũ / hỏng
