@@ -67,6 +67,7 @@ button { cursor: pointer; }
 /* ---------- board */
 .board {
   position: relative; overflow: hidden; touch-action: none;
+  isolation: isolate; /* z-index của token chỉ có hiệu lực trong bàn, không đè lên panel/popup/thanh công cụ */
   --scale: 1;
   --tok: calc(var(--tok-base) * var(--scale));
   --rem: calc(var(--tok) * .64);

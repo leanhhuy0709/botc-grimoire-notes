@@ -144,7 +144,7 @@
     if (el.classList.contains('is-dragging')) cls += ' is-dragging';
     el.className = cls;
     place(el, t);
-    el.style.zIndex = t.z || 1;
+    el.style.zIndex = tokZ(t);
 
     let face;
     if (t.kind === 'char') face = `<span class="tok__icon">${esc(c?.icon || '❔')}</span><span class="tok__name">${esc(c?.name || '?')}</span>`;
@@ -158,6 +158,10 @@
     if (el._html !== html) { el.innerHTML = html; el._html = html; }
     el.title = [playerName(t), c?.ability, t.note].filter(Boolean).join('\n');
   }
+
+  // Nhắc nhở luôn nằm trên token nhân vật/người chơi; trong từng nhóm, token chạm sau nằm trên.
+  const REMINDER_LAYER = 1e6;
+  const tokZ = (t) => (t.kind === 'reminder' ? REMINDER_LAYER : 0) + (t.z || 1);
 
   function setSelected(id) {
     const prev = selectedId;
@@ -348,7 +352,7 @@
       drag.moved = true;
       snap();
       t.z = ++state.z;
-      el.style.zIndex = t.z;
+      el.style.zIndex = tokZ(t);
       el.classList.add('is-dragging');
       drag.followers = isMain(t)
         ? state.tokens.filter((x) => x.kind === 'reminder' && x.near === t.id).map((x) => ({ x, dx: x.x - t.x, dy: x.y - t.y }))
