@@ -16,6 +16,20 @@ window.BOTC_DATA = (() => {
     { id: 'tb', name: 'Trouble Brewing' },
     { id: 'bmr', name: 'Bad Moon Rising' },
     { id: 'snv', name: 'Sects & Violets' },
+    // Script có sẵn: liệt kê id nhân vật theo thứ tự trên script (nguồn: botcgrimoire.com/scripts#s=32AYCNFP)
+    {
+      id: 's3112', name: '31/12 (by Long)', ids: [
+        'noble', 'clockmaker', 'grandmother', 'pixie', 'bountyhunter', 'balloonist', 'preacher', 'villageidiot',
+        'snakecharmer', 'king', 'oracle', 'innkeeper', 'savant', 'philosopher', 'artist', 'cannibal', 'amnesiac',
+        'choirboy', 'poppygrower',
+        'hermit', 'drunk', 'tinker', 'recluse', 'plaguedoctor',
+        'mezepheles', 'godfather', 'assassin', 'wizard', 'scarletwoman', 'vizier',
+        'yaggababble', 'kazali', 'po', 'alhadikhia',
+        'thief', 'bureaucrat', 'barista', 'harlot', 'butcher', 'cacklejack', 'gunslinger', 'matron', 'gangster',
+        'bonecollector', 'judge', 'apprentice', 'beggar', 'deviant', 'scapegoat', 'gnome', 'bishop', 'voudon',
+        'djinn',
+      ],
+    },
     { id: 'travellers', name: 'Lữ khách (tất cả)' },
     { id: 'fabled', name: 'Fabled' },
     { id: 'custom', name: 'Nhân vật tự tạo' },
@@ -52,9 +66,9 @@ window.BOTC_DATA = (() => {
   tb('demon', 'Imp', '😈', 'Mỗi đêm (trừ đêm 1) giết 1 người. Nếu tự giết mình, một Minion thành Imp.', ['Chết']);
   tb('traveller', 'Scapegoat', '🐐', 'Nếu một người cùng phe bị xử tử, bạn có thể bị xử thay.');
   tb('traveller', 'Gunslinger', '🤠', 'Mỗi ngày, sau lượt bỏ phiếu đầu tiên: có thể bắn chết 1 người vừa bỏ phiếu.');
-  tb('traveller', 'Beggar', '🥣', 'Phải dùng token phiếu để bỏ phiếu; người chết có thể cho bạn phiếu.');
-  tb('traveller', 'Bureaucrat', '📋', 'Mỗi đêm chọn 1 người: ngày mai phiếu của họ tính x3.', ['x3 phiếu']);
-  tb('traveller', 'Thief', '💰', 'Mỗi đêm chọn 1 người: ngày mai phiếu của họ tính âm.', ['Phiếu âm']);
+  tb('traveller', 'Beggar', '🥣', 'Phải dùng token phiếu để bỏ phiếu; nếu người chết cho bạn phiếu, bạn biết phe của họ. Bạn luôn tỉnh táo và khoẻ mạnh.');
+  tb('traveller', 'Bureaucrat', '📋', 'Mỗi đêm chọn 1 người khác: ngày mai phiếu của họ tính x3.', ['x3 phiếu']);
+  tb('traveller', 'Thief', '💰', 'Mỗi đêm chọn 1 người khác: ngày mai phiếu của họ tính âm.', ['Phiếu âm']);
 
   // ---------- Bad Moon Rising
   const bmr = add.bind(null, 'bmr');
@@ -85,9 +99,9 @@ window.BOTC_DATA = (() => {
   bmr('demon', 'Po', '🔥', 'Mỗi đêm (trừ đêm 1) có thể giết 1 người. Nếu bỏ lượt, đêm sau giết 3 người.', ['Chết', 'Tích 3']);
   bmr('traveller', 'Apprentice', '📖', 'Đêm 1: nhận năng lực của 1 Townsfolk (nếu tốt) hoặc 1 Minion (nếu ác).');
   bmr('traveller', 'Matron', '🪑', 'Mỗi ngày có thể đổi chỗ tối đa 3 cặp người. Mọi người không được rời chỗ để nói riêng.');
-  bmr('traveller', 'Judge', '🔨', 'Một lần mỗi ván: khi có đề cử, có thể quyết định kết quả xử tử ngay.');
+  bmr('traveller', 'Judge', '🔨', 'Một lần mỗi ván: khi người khác đề cử, có thể quyết định kết quả xử tử ngay.');
   bmr('traveller', 'Bishop', '⛪', 'Chỉ Storyteller được đề cử. Mỗi ngày ít nhất 1 người phe đối diện bị đề cử.');
-  bmr('traveller', 'Voudon', '🥁', 'Chỉ bạn và người chết được bỏ phiếu. Không cần đa số để xử tử.');
+  bmr('traveller', 'Voudon', '🥁', 'Chỉ bạn và người chết được bỏ phiếu, không tốn token phiếu. Không cần đa số để xử tử.');
 
   // ---------- Sects & Violets
   const snv = add.bind(null, 'snv');
@@ -100,7 +114,7 @@ window.BOTC_DATA = (() => {
   snv('townsfolk', 'Oracle', '👁️', 'Mỗi đêm (trừ đêm 1): biết có bao nhiêu người chết là ác.');
   snv('townsfolk', 'Savant', '📜', 'Mỗi ngày có thể gặp Storyteller: nhận 2 thông tin, 1 đúng 1 sai.');
   snv('townsfolk', 'Seamstress', '🧵', 'Một lần mỗi ván, ban đêm: chọn 2 người (không phải bạn), biết họ có cùng phe không.', ['Mất năng lực']);
-  snv('townsfolk', 'Philosopher', '🤔', 'Một lần mỗi ván: chọn 1 nhân vật tốt và có năng lực đó. Nếu nhân vật đó có trong ván, người ấy bị say.', ['Say', 'Mất năng lực']);
+  snv('townsfolk', 'Philosopher', '🤔', 'Một lần mỗi ván, ban đêm: chọn 1 nhân vật tốt và có năng lực đó. Nếu nhân vật đó có trong ván, người ấy bị say.', ['Say', 'Mất năng lực']);
   snv('townsfolk', 'Artist', '🎨', 'Một lần mỗi ván, ban ngày: hỏi Storyteller 1 câu có/không.', ['Mất năng lực']);
   snv('townsfolk', 'Juggler', '🤹', 'Ngày 1: công khai đoán nhân vật tối đa 5 người; đêm đó biết số lần đoán đúng.', ['Đã đoán đúng']);
   snv('townsfolk', 'Sage', '🦉', 'Nếu bị Quỷ giết: biết 1 trong 2 người là Quỷ.');
@@ -116,11 +130,36 @@ window.BOTC_DATA = (() => {
   snv('demon', 'Vigormortis', '☠️', 'Mỗi đêm (trừ đêm 1) giết 1 người. Minion bị giết vẫn giữ năng lực và đầu độc 1 Townsfolk cạnh họ. [-1 Outsider]', ['Chết', 'Giữ năng lực', 'Bị độc']);
   snv('demon', 'No Dashii', '🦑', 'Mỗi đêm (trừ đêm 1) giết 1 người. 2 Townsfolk gần bạn nhất bị đầu độc.', ['Chết', 'Bị độc']);
   snv('demon', 'Vortox', '🌪️', 'Mỗi đêm (trừ đêm 1) giết 1 người. Townsfolk nhận thông tin sai. Ngày nào không ai bị xử tử thì ác thắng.', ['Chết']);
-  snv('traveller', 'Barista', '☕', 'Mỗi đêm chọn 1 người: họ tỉnh táo và nhận thông tin đúng, hoặc dùng năng lực 2 lần.');
-  snv('traveller', 'Harlot', '💄', 'Mỗi đêm chọn 1 người sống: nếu họ đồng ý, bạn biết nhân vật của họ, nhưng cả hai có thể chết.');
+  snv('traveller', 'Barista', '☕', 'Mỗi đêm chọn 1 người: họ tỉnh táo và nhận thông tin đúng, hoặc dùng năng lực 2 lần. Họ biết là điều nào.');
+  snv('traveller', 'Harlot', '💄', 'Mỗi đêm (trừ đêm 1) chọn 1 người sống: nếu họ đồng ý, bạn biết nhân vật của họ, nhưng cả hai có thể chết.');
   snv('traveller', 'Butcher', '🔪', 'Mỗi ngày, sau lần xử tử đầu tiên, có thể đề cử thêm.');
-  snv('traveller', 'Bone Collector', '🦴', 'Một lần mỗi ván: 1 người chết lấy lại năng lực tới hoàng hôn.', ['Có năng lực']);
+  snv('traveller', 'Bone Collector', '🦴', 'Một lần mỗi ván, ban đêm (trừ đêm 1): chọn 1 người chết, họ lấy lại năng lực tới hoàng hôn.', ['Có năng lực']);
   snv('traveller', 'Deviant', '🤡', 'Nếu hôm nay bạn là người vui nhất, bạn không thể bị lưu đày.');
+
+  // ---------- Nhân vật ngoài 3 script gốc
+  const ext = add.bind(null, 'ext');
+  ext('townsfolk', 'Noble', '🕯️', 'Đêm 1: biết 3 người, trong đó có đúng 1 người ác.', ['Đã biết']);
+  ext('townsfolk', 'Pixie', '🧚', 'Đêm 1: biết 1 Townsfolk có trong ván. Nếu bạn đã “điên” rằng mình là nhân vật đó, bạn nhận năng lực của họ khi họ chết.', ['Điên', 'Có năng lực']);
+  ext('townsfolk', 'Bounty Hunter', '🕶️', 'Đêm 1: biết 1 người ác. Nếu người bạn biết chết, đêm đó biết thêm 1 người ác khác. [1 Townsfolk là ác]', ['Đã biết']);
+  ext('townsfolk', 'Balloonist', '🎈', 'Mỗi đêm: biết 1 người có loại nhân vật khác với người của đêm trước. [+0 hoặc +1 Outsider]', ['Đã biết']);
+  ext('townsfolk', 'Preacher', '📿', 'Mỗi đêm chọn 1 người: nếu là Minion, họ biết mình bị chọn. Mọi Minion đã bị chọn đều mất năng lực.', ['Mất năng lực']);
+  ext('townsfolk', 'Village Idiot', '🐑', 'Mỗi đêm chọn 1 người: biết phe của họ. [+0 đến +2 Village Idiot. 1 trong số thêm vào bị say]', ['Say']);
+  ext('townsfolk', 'King', '🤴', 'Mỗi đêm, nếu số người chết bằng hoặc nhiều hơn số người sống: biết 1 nhân vật còn sống. Quỷ biết bạn là King.');
+  ext('townsfolk', 'Cannibal', '🥧', 'Bạn có năng lực của người vừa bị xử tử chết. Nếu họ ác, bạn bị độc tới khi có người tốt chết vì bị xử tử.', ['Bị độc', 'Vừa bị xử']);
+  ext('townsfolk', 'Amnesiac', '❓', 'Bạn không biết năng lực của mình. Mỗi ngày đoán riêng với Storyteller: biết mình đoán đúng tới đâu.', ['?']);
+  ext('townsfolk', 'Choirboy', '🎶', 'Nếu Quỷ giết King, bạn biết ai là Quỷ. [+King]');
+  ext('townsfolk', 'Poppy Grower', '🌺', 'Minion và Quỷ không biết nhau. Nếu bạn chết, đêm đó họ biết nhau.', ['Phe ác biết nhau']);
+  ext('outsider', 'Hermit', '🛖', 'Bạn có năng lực của mọi Outsider. [-0 hoặc -1 Outsider]');
+  ext('outsider', 'Plague Doctor', '😷', 'Khi bạn chết, Storyteller nhận 1 năng lực Minion.', ['Năng lực của Storyteller']);
+  ext('minion', 'Mezepheles', '🤐', 'Đêm 1: biết 1 từ bí mật. Người tốt đầu tiên nói từ đó sẽ thành ác trong đêm ấy.', ['Hoá ác', 'Mất năng lực']);
+  ext('minion', 'Wizard', '🪄', 'Một lần mỗi ván: có thể ước 1 điều. Nếu được chấp nhận, điều ước có thể có cái giá và để lại manh mối về nó.', ['?', 'Mất năng lực']);
+  ext('minion', 'Vizier', '🏛️', 'Mọi người đều biết bạn là Vizier. Bạn không thể chết ban ngày. Nếu có người tốt bỏ phiếu, bạn có thể cho xử tử ngay.', ['Mất năng lực']);
+  ext('demon', 'Yaggababble', '👅', 'Đêm 1: biết 1 câu bí mật. Mỗi lần hôm nay bạn công khai nói câu đó, có thể có 1 người chết.', ['Chết']);
+  ext('demon', 'Kazali', '🧿', 'Mỗi đêm (trừ đêm 1) giết 1 người. [Bạn chọn ai là Minion nào. -? đến +? Outsider]', ['Chết']);
+  ext('demon', 'Al-Hadikhia', '🪔', 'Mỗi đêm (trừ đêm 1) có thể chọn 3 người (mọi người đều biết là ai): từng người âm thầm chọn sống hoặc chết, nhưng nếu cả 3 đều sống thì cả 3 chết.', ['1', '2', '3', 'Chết']);
+  ext('traveller', 'Cacklejack', '🎃', 'Mỗi ngày chọn 1 người: đêm đó một người khác bị đổi nhân vật.', ['Không phải tôi']);
+  ext('traveller', 'Gangster', '🔫', 'Mỗi ngày một lần: có thể giết 1 hàng xóm còn sống, nếu hàng xóm còn sống bên kia đồng ý.');
+  ext('traveller', 'Gnome', '🍄', 'Đầu ván mọi người biết 1 người cùng phe với bạn. Bạn có thể giết bất kỳ ai đề cử người đó.', ['Cùng phe Gnome']);
 
   // ---------- Fabled
   const fab = add.bind(null, 'fabled', 'fabled');
@@ -195,6 +234,14 @@ window.BOTC_DATA = (() => {
     'nightwatchman', 'cultleader', 'butler', 'spy', 'highpriestess', 'general', 'chambermaid', 'mathematician',
     'dawn', 'leviathan',
   ];
+  // Nhân vật tự tạo lưu vị trí đêm bằng số thứ tự, nên KHÔNG chèn thêm vào giữa 2 mảng trên (sẽ làm lệch
+  // dữ liệu đã lưu). Nhân vật bổ sung thì đặt số lẻ ngay sau một nhân vật có sẵn.
+  const wakeAfter = (id, refId) => {
+    characters.find((c) => c.id === id).otherNight = OTHER_NIGHT.indexOf(refId) + 1.25;
+  };
+  wakeAfter('cacklejack', 'dusk');
+  wakeAfter('plaguedoctor', 'sweetheart');
+
   const NIGHT_SPECIAL = {
     dusk: { icon: '🌆', name: 'Hoàng hôn', text: 'Mọi người nhắm mắt. Xử lý Traveller vừa vào/rời ván.' },
     _minion: { icon: '🔴', name: 'Thông tin Minion', text: '(Từ 7 người) Đánh thức các Minion: cho biết nhau và ai là Quỷ.' },

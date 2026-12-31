@@ -97,6 +97,8 @@
     if (sid === 'imported') return (state.imported?.ids || []).map(getChar).filter(Boolean);
     if (sid === 'travellers') return allChars().filter((c) => c.team === 'traveller');
     if (sid === 'fabled') return allChars().filter((c) => c.team === 'fabled');
+    const preset = D.SCRIPTS.find((s) => s.id === sid);
+    if (preset?.ids) return preset.ids.map(getChar).filter(Boolean);
     return D.characters.filter((c) => c.edition === sid);
   }
 

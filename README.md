@@ -23,7 +23,7 @@ rồi mở http://localhost:8000. Muốn dùng trên điện thoại thì deploy
 ### 📝 Ghi chú ván chơi
 
 - **Bàn chơi**: tạo bàn N người xếp vòng tròn (kèm bảng phân vai chuẩn 5–15 người), thêm token trống, kéo thả token.
-- **Token nhân vật**: Trouble Brewing, Bad Moon Rising, Sects & Violets, Traveller, Fabled. Tìm theo tên hoặc năng lực (gõ không dấu cũng được).
+- **Token nhân vật**: Trouble Brewing, Bad Moon Rising, Sects & Violets, script “31/12” (by Long), Traveller, Fabled. Tìm theo tên hoặc năng lực (gõ không dấu cũng được).
 - **Nhắc nhở**: bộ nhắc nhở chung, nhắc nhở của các nhân vật đang có trên bàn, nhắc nhở tự viết (được lưu lại). Nhắc nhở gắn với một người chơi sẽ đi theo người đó khi kéo hoặc khi xếp vòng tròn.
 - **Đánh dấu màu**: xanh lá = chắc chắn, trắng = đoán, vàng = tự nhận, đỏ = nghi ngờ.
 - **Trạng thái**: chết (khăn liệm), phiếu ma, tên người chơi, ghi chú riêng từng người.
